@@ -1,0 +1,19 @@
+{
+  "name": "dishhub-root",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Root workspace for DishHub real-time dashboard",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm run install:server && npm run install:client",
+    "install:server": "npm install --prefix server",
+    "install:client": "npm install --prefix client",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "toggle-dish": "node scripts/toggle-dish.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
